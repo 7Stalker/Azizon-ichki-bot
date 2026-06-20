@@ -1,0 +1,17 @@
+[Unit]
+Description=AZIZON Ichki Portal Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=azizonbot
+Group=azizonbot
+WorkingDirectory=/opt/azizon-hr-bot
+EnvironmentFile=/opt/azizon-hr-bot/.env
+ExecStart=/opt/azizon-hr-bot/.venv/bin/python /opt/azizon-hr-bot/main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
